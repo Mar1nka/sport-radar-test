@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Scoreboard } from './scoreboard';
 
+
 // Initial state: all matches start with 0-0 score
 
 describe('Scoreboard - start match', () => {
@@ -128,7 +129,7 @@ describe('Scoreboard - finish match', () => {
     const summary = scoreboard.getSummary();
 
     expect(summary).toHaveLength(1);
-    expect(summary[0].id).toBe(match2.id);
+    expect(summary[0]?.id).toBe(match2.id);
   });
 
   it('should throw error when finishing non-existing matchId', () => {
@@ -190,9 +191,9 @@ describe('Scoreboard - getSummary', () => {
 
     const summary = scoreboard.getSummary();
 
-    expect(summary[0].id).toBe(match2.id);
-    expect(summary[1].id).toBe(match1.id);
-    expect(summary[2].id).toBe(match3.id);
+    expect(summary[0]?.id).toBe(match2.id);
+    expect(summary[1]?.id).toBe(match1.id);
+    expect(summary[2]?.id).toBe(match3.id);
   });
 
   it('should sort by most recent when total score is equal', () => {
@@ -206,8 +207,8 @@ describe('Scoreboard - getSummary', () => {
 
     const summary = scoreboard.getSummary();
 
-    expect(summary[0].id).toBe(match2.id);
-    expect(summary[1].id).toBe(match1.id);
+    expect(summary[0]?.id).toBe(match2.id);
+    expect(summary[1]?.id).toBe(match1.id);
   });
 });
 
