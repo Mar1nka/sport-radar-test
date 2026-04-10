@@ -17,7 +17,7 @@ export class Scoreboard {
 
     this.matches.set(match.id, match);
 
-    return match;
+    return match; // ssh-keygen -t ed25519 -C "your_email@example.com"
   }
 
   public updateScore(matchId: string, homeScore: number, awayScore: number): void {
